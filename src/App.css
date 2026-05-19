@@ -8,7 +8,7 @@
 }
 
 .game-header {
-  width: min(1280px, 100%);
+  width: min(1280px, 100%, calc((100svh - 145px) * 16 / 9));
   margin: 0 auto;
   display: flex;
   align-items: flex-end;
@@ -63,7 +63,7 @@
 
 .game-stage {
   position: relative;
-  width: min(1280px, 100%);
+  width: min(1280px, 100%, calc((100svh - 145px) * 16 / 9));
   aspect-ratio: 16 / 9;
   margin: 0 auto;
   overflow: hidden;
@@ -321,5 +321,14 @@
   .jump-button {
     width: 64px;
     height: 58px;
+  }
+}
+
+@media (max-width: 900px) {
+  .touch-controls {
+    position: fixed;
+    left: 18px;
+    right: 18px;
+    bottom: 18px;
   }
 }

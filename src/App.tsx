@@ -92,14 +92,16 @@ function App() {
           aria-label="Skyline Dash canvas"
         />
 
-        <button
-          type="button"
-          className="icon-button pause-button"
-          aria-label={snapshot.status === 'paused' ? 'Resume' : 'Pause'}
-          onClick={() => gameRef.current?.togglePause()}
-        >
-          {snapshot.status === 'paused' ? '▶' : 'Ⅱ'}
-        </button>
+        {snapshot.status === 'playing' || snapshot.status === 'paused' ? (
+          <button
+            type="button"
+            className="icon-button pause-button"
+            aria-label={snapshot.status === 'paused' ? 'Resume' : 'Pause'}
+            onClick={() => gameRef.current?.togglePause()}
+          >
+            {snapshot.status === 'paused' ? '▶' : 'Ⅱ'}
+          </button>
+        ) : null}
 
         {showOverlay && (
           <div className="game-overlay" role="status" aria-live="polite">
@@ -159,41 +161,43 @@ function App() {
           </div>
         )}
 
-        <div className="touch-controls" aria-label="Touch controls">
-          <button
-            type="button"
-            className="control-button"
-            aria-label="Move left"
-            onPointerDown={() => press('left', true)}
-            onPointerUp={() => press('left', false)}
-            onPointerCancel={() => press('left', false)}
-            onPointerLeave={() => press('left', false)}
-          >
-            ←
-          </button>
-          <button
-            type="button"
-            className="control-button"
-            aria-label="Move right"
-            onPointerDown={() => press('right', true)}
-            onPointerUp={() => press('right', false)}
-            onPointerCancel={() => press('right', false)}
-            onPointerLeave={() => press('right', false)}
-          >
-            →
-          </button>
-          <button
-            type="button"
-            className="control-button jump-button"
-            aria-label="Jump"
-            onPointerDown={() => press('jump', true)}
-            onPointerUp={() => press('jump', false)}
-            onPointerCancel={() => press('jump', false)}
-            onPointerLeave={() => press('jump', false)}
-          >
-            ↑
-          </button>
-        </div>
+        {snapshot.status === 'playing' ? (
+          <div className="touch-controls" aria-label="Touch controls">
+            <button
+              type="button"
+              className="control-button"
+              aria-label="Move left"
+              onPointerDown={() => press('left', true)}
+              onPointerUp={() => press('left', false)}
+              onPointerCancel={() => press('left', false)}
+              onPointerLeave={() => press('left', false)}
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className="control-button"
+              aria-label="Move right"
+              onPointerDown={() => press('right', true)}
+              onPointerUp={() => press('right', false)}
+              onPointerCancel={() => press('right', false)}
+              onPointerLeave={() => press('right', false)}
+            >
+              →
+            </button>
+            <button
+              type="button"
+              className="control-button jump-button"
+              aria-label="Jump"
+              onPointerDown={() => press('jump', true)}
+              onPointerUp={() => press('jump', false)}
+              onPointerCancel={() => press('jump', false)}
+              onPointerLeave={() => press('jump', false)}
+            >
+              ↑
+            </button>
+          </div>
+        ) : null}
       </section>
     </main>
   )
